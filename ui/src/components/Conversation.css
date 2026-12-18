@@ -1,0 +1,250 @@
+.convo {
+  position: absolute;
+  z-index: 2;
+  top: 40px;
+  bottom: 130px;
+  left: clamp(24px, 4vw, 64px);
+  width: var(--convo-w);
+  pointer-events: none;
+}
+
+.convo__list {
+  height: 100%;
+  margin: 0;
+  padding: var(--s8) var(--s2) var(--s2) 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  overflow-y: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+}
+
+.convo__list::-webkit-scrollbar {
+  display: none;
+}
+
+.convo__list > :first-child {
+  margin-top: auto;
+}
+
+.convo__msg {
+  animation:
+    convo-in 420ms var(--ease) both,
+    convo-float 6s ease-in-out infinite;
+}
+
+.convo__msg p {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 0 4px var(--bg),
+    0 0 10px var(--bg);
+}
+
+.convo__who {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.convo__msg--jack .convo__who {
+  font-family: var(--font-display);
+  color: var(--accent-deep);
+}
+
+.convo__msg--jack p {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.convo__msg--user {
+  padding-left: var(--s8);
+}
+
+.convo__msg--user .convo__who {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.convo__msg--user p {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #2f3a47;
+}
+
+.convo__offline code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--signal-soft);
+  padding: 0 var(--s1);
+}
+
+.convo__msg--tools p,
+.convo__msg--error p {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.convo__msg--tools p {
+  color: var(--muted);
+}
+
+.convo__msg--tools p::before {
+  content: "› ";
+  color: var(--accent);
+}
+
+.convo__msg--error p {
+  color: var(--danger);
+}
+
+.convo__msg--confirm {
+  padding-left: var(--s3);
+  border-left: 4px solid var(--signal);
+}
+
+.convo__msg--confirm .convo__who {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.convo__msg--confirm p {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.convo__choices {
+  display: flex;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.convo__choices button {
+  padding: var(--s1) var(--s4);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.convo__allow {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.convo__allow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.convo__deny {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.convo__deny:hover {
+  background: var(--signal);
+}
+
+.convo__verdict {
+  display: inline-block;
+  margin-top: var(--s1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.convo__verdict--allowed {
+  color: var(--ink);
+}
+
+.convo__verdict--denied {
+  color: var(--muted);
+}
+
+.convo__msg--busy .convo__who {
+  font-family: var(--font-display);
+  color: var(--accent-deep);
+}
+
+.convo__dots {
+  display: flex;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.convo__dots i {
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  animation: convo-dot 0.9s var(--ease) infinite;
+}
+
+.convo__dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.convo__dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes convo-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-6px);
+    background: var(--accent);
+  }
+}
+
+@keyframes convo-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes convo-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 3px -3px;
+  }
+}
+
+@media (max-width: 900px) {
+  .convo {
+    left: var(--s4);
+    right: var(--s4);
+    width: auto;
+    bottom: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convo__msg,
+  .convo__dots i {
+    animation: none;
+  }
+}

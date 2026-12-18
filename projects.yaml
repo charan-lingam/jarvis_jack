@@ -1,0 +1,57 @@
+# Jack project registry. Jack matches spoken names against name + aliases.
+
+projects:
+  - name: AI_OS
+    path: D:/AI_OS
+    aliases: [ai os, aios, second brain]
+    about: Charan's second brain and AI operating system. Holds the project decision log in decisions/log.md.
+
+  - name: jarvis_jack
+    path: D:/jarvis_jack
+    aliases: [jack, jarvis jack]
+    about: This standalone Antigravity-powered assistant.
+
+  - name: jarvis
+    path: E:/jarvis
+    aliases: [jarvis, kick]
+    about: Original Claude-backed voice assistant.
+
+  - name: FACIL
+    path: D:/FACIL
+    aliases: [facil, agency]
+    about: AI automation and web dev agency, inactive since summer 2026.
+
+  - name: webdev-studio
+    path: D:/webdev-studio
+    aliases: [web dev studio, webdev, websites]
+    about: All websites, dashboards, UI components and design themes.
+
+  - name: content
+    path: D:/content
+    aliases: [content, reels, vlsi reels]
+    about: Short 9:16 educational reels (VLSI series) for the TapeoutX community.
+
+  - name: content_maker
+    path: D:/content_maker
+    aliases: [content maker, video maker]
+    about: Video production pipeline using OpenBot agents, Hyperframes and Remotion.
+
+  - name: the_scout
+    path: D:/the_scout
+    aliases: [the scout, scout, job finder]
+    about: Finds startups that just raised money, to look for AI, ML and data roles.
+
+  - name: FinOmaly
+    path: D:/FinOmaly
+    aliases: [finomaly, fin omaly]
+    about: AI financial forensics and anomaly detection, v0.1.
+
+  - name: semigame
+    path: D:/semigame
+    aliases: [semi game, silicon odyssey]
+    about: Silicon Odyssey, a Unity 6 game that teaches electronics and semiconductor physics.
+
+  - name: graphify
+    path: D:/graphify
+    aliases: [graphify]
+    about: The graphify knowledge graph tool's source.

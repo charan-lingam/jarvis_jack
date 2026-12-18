@@ -1,0 +1,35 @@
+/* Jack palette: crisp slate paper, deep ink, electric teal, signal amber. */
+:root {
+  --bg: #eef3f6;
+  --surface: #fbfdfe;
+  --ink: #0e141b;
+  --ink-soft: #1b2430;
+  --muted: #5b6673;
+  --on-ink: #eef3f6;
+  --on-ink-muted: #8b97a6;
+  --accent: #009e8e;
+  --accent-deep: #007569;
+  --signal: #f5b700;
+  --signal-soft: #fff2c6;
+  --danger: #d92d20;
+  --border: #0e141b;
+
+  --font-display: "Archivo Black", Helvetica, Arial, sans-serif;
+  --font-body: "Inter Variable", Helvetica, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 150ms;
+  --radius: 0px;
+  --border-w: 3px;
+  --shadow-hard: 5px 5px 0 var(--ink);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --tracking-head: -0.02em;
+  --tracking-label: 0.06em;
+}

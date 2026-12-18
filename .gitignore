@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+models/
+.agents/agents/jack.md
+.agents/hooks.json
+.agents/mcp_config.json
+ui/node_modules/
+ui/dist/
+.pytest_cache/
+.ruff_cache/

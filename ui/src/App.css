@@ -1,0 +1,115 @@
+.app {
+  --convo-w: clamp(280px, 28vw, 420px);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 36px);
+  translate: -50% 0;
+  display: flex;
+  gap: var(--s1);
+  padding: var(--s1);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.bar__status {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 7.5rem;
+  padding: var(--s1) var(--s3);
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  border-right: 1px solid #2b3542;
+}
+
+.bar__status i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+
+.bar__status[data-state="starting"] i,
+.bar__status[data-state="thinking"] i,
+.bar__status[data-state="listening"] i {
+  background: var(--signal);
+  animation: bar-blink 0.8s steps(2, start) infinite;
+}
+
+.bar__status[data-state="offline"] {
+  color: var(--on-ink-muted);
+}
+
+.bar__status[data-state="offline"] i {
+  background: var(--muted);
+}
+
+@keyframes bar-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.bar__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  border: 0;
+  background: transparent;
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.bar__btn:hover:not(:disabled) {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.bar__btn:disabled {
+  color: var(--on-ink-muted);
+  cursor: default;
+}
+
+.bar__btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.bar__tokens {
+  display: flex;
+  align-items: center;
+  padding: var(--s1) var(--s3);
+  border-left: 1px solid #2b3542;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar__status i {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .bar {
+    bottom: 104px;
+  }
+}

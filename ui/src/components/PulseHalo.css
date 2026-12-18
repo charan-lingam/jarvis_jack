@@ -1,0 +1,45 @@
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vh, 54%);
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+}
+
+.halo__hex--back {
+  fill: var(--signal-soft);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.halo__hex--front {
+  fill: #bcefe9;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  transform-origin: 0 0;
+  animation: halo-breathe 5s ease-in-out infinite;
+}
+
+.halo__ticks line {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: square;
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo__hex--front {
+    animation: none;
+  }
+}
