@@ -139,6 +139,7 @@ Or double-click [Jack.cmd](Jack.cmd) to launch the UI server in a dedicated app 
 
 | Guide | Audience | Contents |
 | --- | --- | --- |
+| [docs/setup.md](docs/setup.md) | New Users & Operators | End-to-end Windows 11 installation, model downloads, UI build, verification checklist, updates, and uninstall. |
 | [docs/user-guide.md](docs/user-guide.md) | End Users | Modes, voice & barge-in, wake word, UI history, launching apps, troubleshooting. |
 | [docs/configuration.md](docs/configuration.md) | Operators & Users | All `.env` variables, `projects.yaml` schema, CLI flags, model paths. |
 | [docs/architecture.md](docs/architecture.md) | Engineers & Architects | Diagrams, module map, token-efficiency design, fallback flow, data layout. |

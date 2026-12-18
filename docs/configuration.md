@@ -2,6 +2,8 @@
 
 Jack works out of the box with defaults tuned for low token usage and local CPU speech. Override settings by copying `.env.example` to `.env` in the repository root.
 
+For a fresh-machine walkthrough from prerequisites through verification, see the [Setup Guide](setup.md).
+
 ---
 
 ## 1. Environment Variables
